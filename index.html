@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mukaram Ali Virk</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+  overflow-x: hidden;
+  background: #0f0f0f;
+}
+
+/* TEXTURED BACKGROUND */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 45%),
+    linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.96)),
+    url("https://www.transparenttextures.com/patterns/asfalt-dark.png");
+  z-index: -1;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  transition: 1s ease;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.hero p {
+  margin-top: 12px;
+  color: #beige;
+  line-height: 1.6;
+}
+
+.scrolled .hero {
+  opacity: 0;
+  transform: translateY(-60px);
+}
+
+/* SECTION */
+.section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* IMAGE */
+.profile-img {
+  width: 230px;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1s ease;
+}
+
+.show .profile-img {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ABOUT TITLE */
+h2 {
+  margin-top: 20px;
+  opacity: 0;
+  transition: 1s ease;
+  color: beige;
+}
+
+.show h2 {
+  opacity: 1;
+}
+
+/* SOCIAL */
+.social {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 320px;
+
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s ease;
+}
+
+.show .social {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.social a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  text-decoration: none;
+  color: beige;
+  transition: 0.3s;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.social a:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.12);
+}
+
+/* ICON */
+.icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* FALLBACK */
+.fallback {
+  margin-top: 35px;
+  max-width: 320px;
+  color: beige;
+  font-size: 14px;
+  line-height: 1.7;
+
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 1s ease;
+}
+
+.show .fallback {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Mukaram Ali Virk</h1>
+  <p>
+    Gujranwala, Pakistan<br>
+    FSC Pre-Engineering – Punjab Group of Colleges
+  </p>
+</div>
+
+<!-- SECTION -->
+<div class="section" id="about">
+
+  <!-- IMAGE -->
+  <img class="profile-img" src="./profile.jpg" alt="My Photo">
+
+  <h2>About Me</h2>
+
+  <!-- SOCIAL BUTTONS -->
+  <div class="social">
+
+    <a href="https://www.instagram.com/mukaram_ali_virk/" target="_blank" rel="noopener noreferrer">
+      <img class="icon" src="https://cdn-icons-png.flaticon.com/512/174/174855.png">
+      Instagram
+    </a>
+
+    <a href="https://www.tiktok.com/@mukaramvirk" target="_blank" rel="noopener noreferrer">
+      <img class="icon" src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png">
+      TikTok
+    </a>
+
+  </div>
+
+  <!-- FALLBACK CONTACT (RESTORED EXACTLY AS YOU WANTED) -->
+  <div class="fallback">
+    If these links do not work, connect manually:<br><br>
+
+    Instagram: <b>@mukaram_ali_virk</b><br>
+    TikTok: <b>@mukaramvirk</b>
+  </div>
+
+</div>
+
+<script>
+window.addEventListener("scroll", () => {
+
+  if (window.scrollY > 100) {
+    document.body.classList.add("scrolled");
+  } else {
+    document.body.classList.remove("scrolled");
+  }
+
+  const about = document.getElementById("about");
+  const top = about.getBoundingClientRect().top;
+  const trigger = window.innerHeight * 0.8;
+
+  if (top < trigger) {
+    about.classList.add("show");
+  } else {
+    about.classList.remove("show");
+  }
+
+});
+</script>
+
+</body>
+</html>
